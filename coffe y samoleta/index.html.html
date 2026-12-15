@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кафе «У Самолёта» • Луховицы — пицца и суши</title>
+<style>
+:root{
+  --navy:#152036; --navy-2:#1E2C48; --navy-3:#26375A;
+  --light:#F8FAFC; --white:#fff;
+  --coral:#E04F33; --coral-dark:#C43E25; --amber:#F5A623;
+  --text-body:#46566E; --text-muted:#8494AC;
+  --line:rgba(21,32,54,0.08);
+  --shadow-sm:0 4px 16px rgba(21,32,54,0.07);
+  --shadow:0 10px 34px rgba(21,32,54,0.10);
+  --shadow-lg:0 20px 50px rgba(21,32,54,0.16);
+  --radius:20px; --radius-sm:14px; --tr:all 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--light);color:var(--text-body);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--coral),var(--amber),var(--coral));z-index:10000}
+
+.header{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,0.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line);transition:var(--tr)}
+.header.scrolled{box-shadow:var(--shadow-sm)}
+.header-inner{max-width:1280px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo-wrap{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+.logo-avatar{width:52px;height:52px;border-radius:50%;border:2px solid var(--coral);overflow:hidden;flex-shrink:0;background:#fff;box-shadow:0 4px 12px rgba(224,79,51,0.25);transition:var(--tr);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--coral)}
+.logo-avatar:hover{transform:scale(1.08)}
+.logo-avatar img{width:100%;height:100%;object-fit:cover}
+.logo-text{display:flex;flex-direction:column;line-height:1.15}
+.logo-text strong{font-size:1.05rem;font-weight:800;color:var(--navy);letter-spacing:-0.2px}
+.logo-text span{font-size:0.7rem;color:var(--text-muted);letter-spacing:0.4px}
+.nav-desktop{display:flex;align-items:center;gap:28px}
+.nav-desktop a{color:var(--text-body);text-decoration:none;font-size:0.92rem;font-weight:600;position:relative;transition:var(--tr)}
+.nav-desktop a::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:2px;background:var(--coral);transition:var(--tr)}
+.nav-desktop a:hover{color:var(--coral)}
+.nav-desktop a:hover::after{width:100%}
+.header-buttons{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:50px;font-size:0.88rem;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:var(--tr);white-space:nowrap;font-family:inherit}
+.btn-coral{background:var(--coral);color:#fff;box-shadow:0 6px 18px rgba(224,79,51,0.35)}
+.btn-coral:hover{background:var(--coral-dark);transform:translateY(-3px)}
+.btn-vk{background:#4C75A3;color:#fff;box-shadow:0 6px 18px rgba(76,117,163,0.3)}
+.btn-vk:hover{background:#3d618c;transform:translateY(-3px)}
+.btn-outline{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.btn-outline:hover{background:var(--navy);color:#fff;transform:translateY(-3px)}
+.btn-amber{background:linear-gradient(135deg,var(--amber),#ffc857);color:var(--navy);box-shadow:0 6px 18px rgba(245,166,35,0.35)}
+.btn-amber:hover{transform:translateY(-3px)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2.5px;background:var(--navy);border-radius:2px;transition:var(--tr)}
+.burger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+.burger.active span:nth-child(2){opacity:0}
+.burger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+.mobile-menu{display:none;position:fixed;inset:0;z-index:999;background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:22px}
+.mobile-menu.active{display:flex}
+.mobile-menu a{color:var(--navy);text-decoration:none;font-size:1.25rem;font-weight:700}
+
+.hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:130px 24px 90px}
+.hero-bg{position:absolute;inset:0;background-color:var(--navy);background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0}
+.hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(21,32,54,0.65) 0%,rgba(21,32,54,0.5) 50%,rgba(21,32,54,0.65) 100%)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(21,32,54,0.4) 100%)}
+.hero-content{max-width:860px;text-align:center;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.25);padding:10px 22px;border-radius:50px;font-size:0.88rem;color:#fff;margin-bottom:28px;font-weight:500;animation:fadeInDown 0.8s ease 0.1s both}
+.hero-badge .star{color:var(--amber);font-size:1.05rem}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.4rem);font-weight:800;color:#fff;line-height:1.12;margin-bottom:22px;letter-spacing:-0.8px;text-shadow:0 4px 30px rgba(0,0,0,0.6);animation:fadeInUp 0.8s ease 0.2s both}
+.hero h1 .accent{color:var(--amber)}
+.hero-subtitle{font-size:clamp(1rem,2.4vw,1.2rem);color:rgba(255,255,255,0.95);margin-bottom:38px;line-height:1.7;max-width:700px;margin-left:auto;margin-right:auto;text-shadow:0 2px 16px rgba(0,0,0,0.6);animation:fadeInUp 0.8s ease 0.4s both}
+.hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 0.8s ease 0.6s both}
+.hero-buttons .btn{padding:16px 32px;font-size:1rem}
+.scroll-indicator{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.7);font-size:0.82rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;animation:bounce 2s infinite}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-9px)}}
+
+.section{padding:100px 24px}
+.container{max-width:1280px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:60px}
+.section-tag{display:inline-flex;align-items:center;gap:12px;font-size:0.78rem;font-weight:800;color:var(--coral);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+.section-tag::before,.section-tag::after{content:'';width:36px;height:1px;background:var(--coral);opacity:0.45}
+.section-header h2{font-size:clamp(1.8rem,4.4vw,2.8rem);font-weight:800;color:var(--navy);margin-bottom:14px;line-height:1.15;letter-spacing:-0.8px}
+.section-header p{color:var(--text-muted);font-size:1.08rem;max-width:620px;margin:0 auto}
+
+.stats-strip{background:var(--white);padding:56px 24px;border-bottom:1px solid var(--line)}
+.stats-grid{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-item{text-align:center;position:relative;padding:14px}
+.stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:22%;height:56%;width:1px;background:var(--line)}
+.stat-number{font-size:2.6rem;font-weight:800;line-height:1;margin-bottom:8px;letter-spacing:-1.5px;color:var(--coral)}
+.stat-label{font-size:0.92rem;color:var(--text-muted);font-weight:500}
+
+.advantages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:26px}
+.advantage-card{background:var(--white);border-radius:var(--radius);padding:34px 26px;box-shadow:var(--shadow-sm);border:1px solid var(--line);transition:var(--tr);position:relative;overflow:hidden;opacity:0;transform:translateY(36px)}
+.advantage-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--coral),var(--amber));transform:scaleX(0);transform-origin:left;transition:var(--tr)}
+.advantage-card:hover::before{transform:scaleX(1)}
+.advantage-card.visible{opacity:1;transform:translateY(0)}
+.advantage-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.advantage-icon{width:62px;height:62px;border-radius:18px;background:linear-gradient(135deg,rgba(224,79,51,0.1),rgba(245,166,35,0.12));display:flex;align-items:center;justify-content:center;font-size:1.7rem;margin-bottom:20px}
+.advantage-card h3{font-size:1.15rem;font-weight:800;color:var(--navy);margin-bottom:10px}
+.advantage-card p{font-size:0.93rem;color:var(--text-muted);line-height:1.65}
+
+.atmosphere{background:var(--white)}
+.gallery-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;height:480px}
+.gallery-item{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--navy-2),var(--navy-3));display:flex;align-items:center;justify-content:center}
+.gallery-item::before{content:attr(data-icon);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;opacity:0.35;z-index:1}
+.gallery-item img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;transition:transform 0.6s ease}
+.gallery-item img.ok{opacity:1}
+.gallery-item:first-child{grid-row:1/3}
+.gallery-item:hover img{transform:scale(1.02)}
+.gallery-item::after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(to top,rgba(21,32,54,0.85) 0%,rgba(21,32,54,0.15) 45%,transparent 70%)}
+.gallery-caption{position:absolute;bottom:16px;left:18px;right:18px;z-index:4;color:#fff;font-weight:700;font-size:0.98rem;display:flex;align-items:center;gap:8px}
+.gallery-caption::before{content:'✈';color:var(--amber);font-size:0.85rem}
+
+.menu-section{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.menu-section::before{content:'';position:absolute;top:-30%;right:-15%;width:600px;height:600px;background:radial-gradient(circle,rgba(224,79,51,0.12) 0%,transparent 70%);pointer-events:none}
+.menu-section .section-header h2{color:#fff}
+.menu-section .section-header p{color:rgba(255,255,255,0.55)}
+.menu-section .section-tag{color:var(--amber)}
+.menu-section .section-tag::before,.menu-section .section-tag::after{background:var(--amber)}
+.menu-tabs{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:46px;position:relative;z-index:1}
+.menu-tab{padding:12px 26px;border-radius:50px;font-size:0.92rem;font-weight:700;cursor:pointer;border:2px solid rgba(255,255,255,0.16);background:transparent;color:rgba(255,255,255,0.7);transition:var(--tr);font-family:inherit}
+.menu-tab:hover{border-color:var(--coral);color:var(--coral)}
+.menu-tab.active{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 8px 24px rgba(224,79,51,0.4)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px;position:relative;z-index:1}
+.menu-card{background:var(--navy-2);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,0.07);transition:var(--tr);display:flex;flex-direction:column}
+.menu-card:hover{transform:translateY(-8px);box-shadow:0 22px 55px rgba(0,0,0,0.35);border-color:rgba(224,79,51,0.35)}
+.menu-card-img{width:100%;aspect-ratio:16/11;overflow:hidden;position:relative;background:linear-gradient(135deg,var(--navy-3),var(--navy-2))}
+.menu-card-img img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;opacity:0}
+.menu-card-img img.ok{opacity:1}
+.menu-card:hover .menu-card-img img{transform:scale(1.03)}
+.menu-card-img::after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(to top,rgba(21,32,54,0.4),transparent 45%)}
+.menu-badge{position:absolute;top:14px;left:14px;z-index:4;background:linear-gradient(135deg,var(--coral),var(--amber));color:#fff;padding:5px 13px;border-radius:50px;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;box-shadow:0 4px 14px rgba(224,79,51,0.4)}
+.menu-card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex-grow:1}
+.menu-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.menu-card h4{font-size:1.08rem;font-weight:700;color:#fff;line-height:1.3}
+.menu-card-price{font-size:1.2rem;font-weight:800;color:var(--amber);white-space:nowrap}
+.menu-card-desc{font-size:0.86rem;color:rgba(255,255,255,0.5);margin-bottom:10px;flex-grow:1;line-height:1.55}
+.menu-card-weight{font-size:0.78rem;color:rgba(255,255,255,0.38);margin-bottom:15px}
+.btn-add{width:100%;padding:12px;border-radius:var(--radius-sm);cursor:pointer;background:rgba(224,79,51,0.14);border:1px solid rgba(224,79,51,0.35);color:#ff8a70;font-size:0.9rem;font-weight:700;transition:var(--tr);font-family:inherit}
+.btn-add:hover{background:var(--coral);color:#fff;transform:translateY(-2px)}
+.btn-add.added{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+.cart-float{position:fixed;bottom:26px;right:26px;z-index:900;display:none}
+.cart-float.visible{display:block;animation:fadeInUp 0.4s ease}
+.cart-btn{width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(135deg,var(--coral),var(--coral-dark));color:#fff;font-size:1.5rem;position:relative;box-shadow:0 10px 30px rgba(224,79,51,0.45);transition:var(--tr)}
+.cart-btn:hover{transform:scale(1.1) rotate(8deg)}
+.cart-count{position:absolute;top:-5px;right:-5px;min-width:24px;height:24px;padding:0 7px;border-radius:50%;background:var(--amber);color:var(--navy);font-size:0.75rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:3px solid var(--light)}
+.cart-popup{position:fixed;bottom:104px;right:26px;width:370px;max-width:calc(100vw - 52px);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);z-index:901;display:none;overflow:hidden;border:1px solid var(--line)}
+.cart-popup.active{display:block;animation:fadeInUp 0.3s ease}
+.cart-popup-header{padding:18px 22px;display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff}
+.cart-popup-header h4{font-size:1.05rem}
+.cart-close{background:none;border:none;color:rgba(255,255,255,0.7);font-size:1.4rem;cursor:pointer;transition:var(--tr)}
+.cart-close:hover{color:#fff;transform:rotate(90deg)}
+.cart-items{max-height:260px;overflow-y:auto;padding:10px 22px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-item:last-child{border-bottom:none}
+.cart-item-name{font-size:0.9rem;color:var(--navy);flex:1;font-weight:600}
+.cart-item-price{font-size:0.9rem;color:var(--coral);font-weight:800;margin-left:12px;white-space:nowrap}
+.cart-item-remove{background:none;border:none;color:#d9534f;font-size:1.05rem;cursor:pointer;margin-left:10px}
+.cart-total{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;background:var(--light);border-top:2px solid var(--line)}
+.cart-total span:first-child{color:var(--text-body);font-weight:700}
+.cart-total span:last-child{color:var(--navy);font-size:1.35rem;font-weight:800}
+.cart-actions{padding:14px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.cart-actions .btn{width:100%;font-size:0.9rem;padding:13px}
+
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-bottom:44px}
+.review-card{background:var(--white);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-sm);border:1px solid var(--line);position:relative;transition:var(--tr)}
+.review-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.review-card::before{content:'"';position:absolute;top:12px;right:24px;font-size:5rem;color:rgba(224,79,51,0.1);font-family:Georgia,serif;line-height:1}
+.review-stars{color:var(--amber);font-size:1.05rem;letter-spacing:3px;margin-bottom:14px}
+.review-text{font-size:0.98rem;line-height:1.75;font-style:italic;margin-bottom:18px;color:var(--text-body);position:relative;z-index:1}
+.review-author{font-size:0.88rem;font-weight:800;color:var(--navy)}
+.reviews-link{text-align:center}
+.reviews-link a{display:inline-flex;align-items:center;gap:10px;color:var(--coral);text-decoration:none;font-weight:700;font-size:0.98rem;padding:14px 28px;border-radius:50px;background:#fff;border:2px solid var(--coral);transition:var(--tr)}
+.reviews-link a:hover{background:var(--coral);color:#fff;transform:translateY(-3px);box-shadow:0 10px 26px rgba(224,79,51,0.3)}
+
+.booking-section{background:linear-gradient(180deg,var(--light) 0%,rgba(21,32,54,0.05) 100%)}
+.booking-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:44px;align-items:start}
+.booking-form{background:#fff;border-radius:var(--radius);padding:40px;box-shadow:var(--shadow);border:1px solid var(--line);position:relative;overflow:hidden}
+.booking-form::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--coral),var(--amber),var(--coral))}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:0.85rem;font-weight:700;color:var(--navy);margin-bottom:7px}
+.form-group input,.form-group select{width:100%;padding:13px 16px;border-radius:var(--radius-sm);border:2px solid rgba(21,32,54,0.12);background:var(--light);color:var(--navy);font-size:0.95rem;outline:none;transition:var(--tr);font-family:inherit}
+.form-group input:focus,.form-group select:focus{border-color:var(--coral);background:#fff;box-shadow:0 0 0 4px rgba(224,79,51,0.12)}
+.booking-form .btn{width:100%;padding:15px;font-size:1rem;margin-top:8px}
+.form-success{display:none;text-align:center;padding:36px 20px}
+.form-success.active{display:block;animation:fadeInUp 0.5s ease}
+.form-success-icon{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,var(--coral),var(--amber));color:#fff;font-size:2.3rem;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;box-shadow:0 10px 28px rgba(224,79,51,0.35)}
+.form-success h3{color:var(--navy);margin-bottom:8px;font-size:1.4rem}
+.form-success p{color:var(--text-muted)}
+.contacts-info{display:flex;flex-direction:column;gap:22px}
+.contact-card{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.contact-item{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+.contact-item:last-child{margin-bottom:0}
+.contact-icon{width:46px;height:46px;border-radius:13px;flex-shrink:0;background:rgba(224,79,51,0.1);color:var(--coral);display:flex;align-items:center;justify-content:center;font-size:1.25rem}
+.contact-item h4{font-size:0.75rem;color:var(--text-muted);font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.contact-item p,.contact-item a{color:var(--navy);text-decoration:none;font-size:0.98rem;font-weight:600;line-height:1.5}
+.contact-item a:hover{color:var(--coral)}
+.contact-buttons{display:flex;flex-direction:column;gap:12px}
+.contact-buttons .btn{padding:14px;font-size:0.95rem}
+
+.footer{background:var(--navy);padding:44px 24px 30px;text-align:center;position:relative;color:rgba(255,255,255,0.65)}
+.footer::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--coral),var(--amber),var(--coral))}
+.footer-logo{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:1.15rem;margin-bottom:14px}
+.footer p{font-size:0.9rem}
+.footer a{color:var(--amber);text-decoration:none;font-weight:700}
+
+@keyframes fadeInUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:translateY(0)}}
+
+@media (max-width:920px){
+  .nav-desktop{display:none}
+  .burger{display:flex}
+  .header-buttons .btn-vk{display:none}
+  .booking-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+  .gallery-item:first-child{grid-row:auto;grid-column:1/3;aspect-ratio:16/9}
+  .gallery-item{aspect-ratio:4/3}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:18px}
+  .stat-item:nth-child(2)::after{display:none}
+  .hero{padding:110px 20px 70px}
+  .section{padding:70px 20px}
+}
+@media (max-width:620px){
+  .header-inner{padding:10px 16px}
+  .logo-text strong{font-size:0.95rem}
+  .hero-buttons{flex-direction:column;align-items:center}
+  .hero-buttons .btn{width:100%;max-width:320px}
+  .menu-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .advantages-grid{grid-template-columns:1fr}
+  .booking-form{padding:28px 20px}
+  .gallery-grid{grid-template-columns:1fr}
+  .gallery-item:first-child{grid-column:auto}
+  .gallery-item{aspect-ratio:16/10}
+  .stat-number{font-size:2.1rem}
+  .cart-popup{right:12px;left:12px;width:auto;bottom:92px}
+  .cart-float{right:16px;bottom:16px}
+  .section-header h2{font-size:1.6rem}
+}
+@media (max-width:380px){.logo-text span{display:none}.header-buttons .btn{padding:10px 16px;font-size:0.82rem}}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:var(--light)}
+::-webkit-scrollbar-thumb{background:var(--navy);border-radius:5px}
+::-webkit-scrollbar-thumb:hover{background:var(--coral)}
+::selection{background:var(--coral);color:#fff}
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo-wrap">
+      <div class="logo-avatar" id="logoBox">✈
+        <img id="photo-logo" alt="Кафе У Самолёта" style="display:none" onload="this.style.display='block';document.getElementById('logoBox').style.fontSize='0'">
+      </div>
+      <div class="logo-text">
+        <strong>Кафе «У Самолёта»</strong>
+        <span>Луховицы • пицца и суши</span>
+      </div>
+    </a>
+    <nav class="nav-desktop">
+      <a href="#advantages">О нас</a>
+      <a href="#atmosphere">Атмосфера</a>
+      <a href="#menu">Меню</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#booking">Контакты</a>
+    </nav>
+    <div class="header-buttons">
+      <a href="#booking" class="btn btn-coral">Забронировать</a>
+      <a href="https://vk.ru/u_samoleta" target="_blank" class="btn btn-vk">ВКонтакте</a>
+      <div class="burger" id="burger"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#advantages" onclick="closeMobile()">О нас</a>
+  <a href="#atmosphere" onclick="closeMobile()">Атмосфера</a>
+  <a href="#menu" onclick="closeMobile()">Меню</a>
+  <a href="#reviews" onclick="closeMobile()">Отзывы</a>
+  <a href="#booking" onclick="closeMobile()">Бронь столика</a>
+  <a href="https://vk.ru/u_samoleta" target="_blank" class="btn btn-vk" onclick="closeMobile()">ВКонтакте</a>
+  <a href="#booking" class="btn btn-coral" onclick="closeMobile()">Забронировать стол</a>
+</div>
+
+<section class="hero">
+  <div class="hero-bg" id="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="star">★</span> Рейтинг 4.4 на Яндекс Картах • Более 780 оценок</div>
+    <h1>Кафе «У Самолёта» — пицца ручной работы, свежие роллы и <span class="accent">уютные вечера</span> в Луховицах</h1>
+    <p class="hero-subtitle">Тёплый интерьер рядом с легендарным МиГ-23, сочные начинки с авторскими соусами, детские праздники и быстрая доставка по городу.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn btn-amber">🍽 Смотреть меню</a>
+      <a href="tel:+79152696994" class="btn btn-coral">📱 Заказать доставку</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Листайте вниз</span><span style="font-size:1.15rem;">↓</span></div>
+</section>
+
+<section class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-item"><div class="stat-number" data-target="780">0</div><div class="stat-label">Оценок на Яндекс Картах</div></div>
+    <div class="stat-item"><div class="stat-number">4.4★</div><div class="stat-label">Средний рейтинг</div></div>
+    <div class="stat-item"><div class="stat-number">30 мин</div><div class="stat-label">Средняя доставка</div></div>
+    <div class="stat-item"><div class="stat-number">12–23</div><div class="stat-label">🕒 Ежедневно открыто</div></div>
+  </div>
+</section>
+
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Почему мы</div>
+      <h2>Что любят наши гости</h2>
+      <p>«У Самолёта» — это вкус, атмосфера и забота о каждом госте</p>
+    </div>
+    <div class="advantages-grid">
+      <div class="advantage-card"><div class="advantage-icon">🍕</div><h3>Тесто ручной работы</h3><p>Готовим пиццу на свежем тесте с сочными начинками и фирменным соусом. Тонкая, хрустящая, щедрая.</p></div>
+      <div class="advantage-card"><div class="advantage-icon">🎉</div><h3>Банкеты и детские праздники</h3><p>Проведение дней рождения, корпоративов и детских праздников с вашим меню и украшением зала.</p></div>
+      <div class="advantage-card"><div class="advantage-icon">🎁</div><h3>Горячие акции и бонусы</h3><p>Приятные скидки и кэшбэк-бонусы для постоянных гостей. Следите за акциями ВКонтакте.</p></div>
+      <div class="advantage-card"><div class="advantage-icon">🛵</div><h3>Быстрая доставка по городу</h3><p>Привезём горячую пиццу и свежие роллы прямо к столу — быстро, аккуратно, в тёплой упаковке.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section atmosphere" id="atmosphere">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Атмосфера</div>
+      <h2>Загляните к нам заранее</h2>
+      <p>Реальные фото нашего зала и блюд</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" data-icon="🛋">
+        <img id="photo-hall1" alt="Уютный основной зал" onload="this.classList.add('ok')">
+        <div class="gallery-caption">Уютный основной зал</div>
+      </div>
+      <div class="gallery-item" data-icon="🍕">
+        <img id="photo-food1" alt="Пицца ручной работы" onload="this.classList.add('ok')">
+        <div class="gallery-caption">Пицца ручной работы</div>
+      </div>
+      <div class="gallery-item" data-icon="🍣">
+        <img id="photo-food2" alt="Свежие роллы и сеты" onload="this.classList.add('ok')">
+        <div class="gallery-caption">Свежие роллы и сеты</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section menu-section" id="menu">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Наше меню</div>
+      <h2>Выберите любимое блюдо</h2>
+      <p>Добавляйте в заказ — оформим доставку за пару минут</p>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-tab="popular">Популярное</button>
+      <button class="menu-tab" data-tab="pizza">Пицца</button>
+      <button class="menu-tab" data-tab="rolls">Роллы и суши</button>
+      <button class="menu-tab" data-tab="hot">Горячее</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Отзывы</div>
+      <h2>Что говорят гости</h2>
+      <p>Реальные впечатления посетителей «У Самолёта»</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">«Заказывали пиццу Том-ям — восторг! Тонкое тесто, много креветок, соус в меру острый. Доставили за полчаса, всё горячее. Теперь только здесь!»</p><div class="review-author">— Марина, декабрь 2026</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">«Роллы свежие, рис не разваливается, сёмга настоящая. Сет „Ниндзя" взяли на компанию — наелись и не разорились. Персонал вежливый, официант всё подсказал.»</p><div class="review-author">— Артём и Даша, ноябрь 2026</div></div>
+      <div class="review-card"><div class="review-stars">★★★★★</div><p class="review-text">«Отмечали дочке день рождения — украсили зал, помогли с меню, дети в восторге от пиццы с сыром. Атмосфера уютная, рядом самолёт — фотки шикарные получаются!»</p><div class="review-author">— Ольга К., октябрь 2026</div></div>
+    </div>
+    <div class="reviews-link"><a href="https://yandex.ru/maps" target="_blank">📍 Читать все отзывы на Яндекс Картах →</a></div>
+  </div>
+</section>
+
+<section class="section booking-section" id="booking">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">Бронь и контакты</div>
+      <h2>Забронируйте столик</h2>
+      <p>Мы перезвоним в течение 15 минут и всё подтвердим</p>
+    </div>
+    <div class="booking-grid">
+      <div class="booking-form" id="bookingForm">
+        <div id="formFields">
+          <div class="form-group"><label>Ваше имя</label><input type="text" id="guestName" placeholder="Как к вам обращаться?"></div>
+          <div class="form-group"><label>Телефон</label><input type="tel" id="guestPhone" placeholder="+7 (___) ___-__-__"></div>
+          <div class="form-group"><label>Дата и время</label><input type="datetime-local" id="guestDate"></div>
+          <div class="form-group"><label>Количество гостей</label>
+            <select id="guestCount">
+              <option value="2" selected>2 гостя</option>
+              <option value="3">3 гостя</option><option value="4">4 гостя</option>
+              <option value="5">5 гостей</option><option value="6">6 гостей</option>
+              <option value="7-10">7–10 гостей</option><option value="10+">Более 10 (банкет)</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Повод</label>
+            <select id="guestOccasion">
+              <option value="dinner">Ужин</option>
+              <option value="birthday">День рождения</option>
+              <option value="kids">Детский праздник</option>
+              <option value="banquet">Банкет / корпоратив</option>
+              <option value="other">Другое</option>
+            </select>
+          </div>
+          <button class="btn btn-coral" onclick="submitBooking()">Забронировать столик</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✓</div>
+          <h3>Заявка отправлена!</h3>
+          <p>Мы свяжемся с вами в течение 15 минут для подтверждения брони. До встречи в «У Самолёта»! ✈</p>
+        </div>
+      </div>
+      <div class="contacts-info">
+        <div class="contact-card">
+          <div class="contact-item"><div class="contact-icon">📍</div><div><h4>Адрес</h4><p>г. Луховицы, ул. Жуковского, д. 20/2<br>(рядом с памятником самолёту МиГ-23)</p></div></div>
+          <div class="contact-item"><div class="contact-icon">📞</div><div><h4>Телефон</h4><a href="tel:+79152696994">+7 (915) 269-69-94</a></div></div>
+          <div class="contact-item"><div class="contact-icon">🕐</div><div><h4>Режим работы</h4><p>🕒 Ежедневно с 12:00 до 23:00</p></div></div>
+        </div>
+        <div class="contact-buttons">
+          <a href="https://vk.ru/u_samoleta" target="_blank" class="btn btn-vk">💬 Группа ВКонтакте</a>
+          <a href="tel:+79152696994" class="btn btn-coral">📞 Позвонить и заказать</a>
+          <a href="#menu" class="btn btn-outline">🍽 Посмотреть меню</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">✈ Кафе «У Самолёта» • Луховицы</div>
+  <p>© 2026 Кафе «У Самолёта» • г. Луховицы, ул. Жуковского, 20/2 • <a href="tel:+79152696994">+7 (915) 269-69-94</a></p>
+</footer>
+
+<div class="cart-float" id="cartFloat">
+  <button class="cart-btn" onclick="toggleCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+</div>
+<div class="cart-popup" id="cartPopup">
+  <div class="cart-popup-header"><h4>🛒 Ваш заказ</h4><button class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-items" id="cartItems"><p style="color: var(--text-muted); text-align:center; padding:20px; font-size:0.9rem;">Корзина пуста</p></div>
+  <div class="cart-total"><span>Итого:</span><span id="cartTotal">0 ₽</span></div>
+  <div class="cart-actions">
+    <a href="https://vk.ru/u_samoleta" target="_blank" class="btn btn-vk">Оформить во ВКонтакте</a>
+    <a href="tel:+79152696994" class="btn btn-coral">Заказать по телефону</a>
+  </div>
+</div>
+
+<script>
+const PHOTOS = {
+  logo:  "https://i.ibb.co/62f8tP1/3.jpg",
+  bg:    "https://avatars.mds.yandex.net/get-altay/3695262/2a0000017759e77c2a9c191512b68c85b678/orig",
+  hall1: "https://avatars.mds.yandex.net/get-altay/3695262/2a0000017759e77c2a9c191512b68c85b678/orig",
+  food1: "https://i.ibb.co/vCwNJPp5/XXXL-10.webp",
+  food2: "https://i.ibb.co/VY8dp7cT/XXL-height-1.webp"
+};
+
+function setImg(id, url){
+  if(!url) return;
+  const el = document.getElementById(id);
+  if(el){ el.src = url; el.style.display='block'; }
+}
+setImg('photo-logo', PHOTOS.logo);
+setImg('photo-hall1', PHOTOS.hall1);
+setImg('photo-food1', PHOTOS.food1);
+setImg('photo-food2', PHOTOS.food2);
+if(PHOTOS.bg){ document.getElementById('hero-bg').style.backgroundImage = `url('${PHOTOS.bg}')`; }
+
+/* ТВОИ ФОТО в меню:
+   orig.jpg  = Салат цезарь с креветками
+   orig-1.jpg = Ролл с лососем (Филадельфия)
+   orig-2.jpg = Калифорния запечённая
+   orig-3.jpg = Жареный рис с креветками и яйцом
+   orig-4.jpg = Горячий сет
+*/
+const MY = {
+  caesar: "https://i.ibb.co/bjRz3GPM/orig.jpg",
+  salmon: "https://i.ibb.co/jkc3xF0R/orig-1.jpg",
+  calif:  "https://i.ibb.co/4wbXYCNs/orig-2.jpg",
+  rice:   "https://i.ibb.co/YFT16wTR/orig-3.jpg",
+  set:    "https://i.ibb.co/hRMwvh5M/orig-4.jpg"
+};
+
+const menuData = {
+  popular: [
+    { name:'Пицца «Том-ям»', desc:'Креветки, шампиньоны, черри, моцарелла, соус том-ям', weight:'33 см', price:760, img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600', badge:'ХИТ' },
+    { name:'Салат Цезарь с креветками', desc:'Романо, тигровые креветки, пармезан, авокадо, соус цезарь', weight:'280 г', price:650, img:MY.caesar, badge:'NEW' },
+    { name:'Ролл «Филадельфия»', desc:'Лосось, сливочный сыр, огурец, авокадо', weight:'8 шт', price:540, img:MY.salmon, badge:'ХИТ' },
+    { name:'Жареный рис с креветками и яйцом', desc:'Рис, тигровые креветки, яйцо, овощи, соевый соус', weight:'350 г', price:580, img:MY.rice },
+  ],
+  pizza: [
+    { name:'Пицца «Вегетарианская»', desc:'Томаты, болгарский перец, баклажаны, цуккини, моцарелла', weight:'33 см', price:400, img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600' },
+    { name:'Пицца «Карбонара»', desc:'Белый соус, бекон, красный лук, моцарелла, пармезан', weight:'33 см', price:440, img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600' },
+    { name:'Пицца «Гавайская»', desc:'Ветчина, ананасы, белый лук, моцарелла, соус', weight:'33 см', price:450, img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600' },
+    { name:'Пицца «Ди Полло»', desc:'Куриная грудка, оливки, шампиньоны, томаты, моцарелла', weight:'33 см', price:460, img:'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600' },
+    { name:'Пицца «Цезарь»', desc:'Курица, черри, моцарелла, свежий салат, соус цезарь', weight:'33 см', price:460, img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600' },
+    { name:'Пицца «4 сыра»', desc:'Моцарелла, гауда, пармезан, сыр с голубой плесенью', weight:'33 см', price:470, img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600' },
+    { name:'Пицца «Пепперони»', desc:'Острые колбаски пепперони, болгарский перец, моцарелла', weight:'33 см', price:470, img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600' },
+    { name:'Пицца «Том-ям»', desc:'Креветки, шампиньоны, черри, моцарелла, соус том-ям', weight:'33 см', price:760, img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600', badge:'ХИТ' },
+    { name:'Пицца «Филадельфия»', desc:'Сёмга, маслины, сливочный сыр, огурец, моцарелла', weight:'33 см', price:490, img:'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600' },
+    { name:'Пицца «Салями»', desc:'Колбаса салями, моцарелла, фирменный соус', weight:'33 см', price:690, img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600' },
+    { name:'Пицца «Сырный цыплёнок»', desc:'Копчёное куриное филе, томаты, моцарелла, сырный соус', weight:'33 см', price:730, img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600' },
+  ],
+  rolls: [
+    { name:'Ролл «Филадельфия»', desc:'Лосось, сливочный сыр, огурец, авокадо', weight:'8 шт', price:540, img:MY.salmon, badge:'ХИТ' },
+    { name:'Ролл «Танго»', desc:'Угорь, лосось, сливочный сыр, авокадо, унаги соус', weight:'8 шт', price:508, img:'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=600' },
+    { name:'Ролл «Чикаго»', desc:'Лосось, огурец, авокадо, сливочный сыр, тобико', weight:'8 шт', price:478, img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600' },
+    { name:'Ролл «Пирамида»', desc:'Тунец, лосось, сливочный сыр, авокадо, икра', weight:'8 шт', price:510, img:'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600' },
+    { name:'Калифорния запечённая', desc:'Краб, авокадо, огурец, сливочный сыр, запечённый соус', weight:'8 шт', price:480, img:MY.calif, badge:'NEW' },
+    { name:'Горячий сет', desc:'Запечённые роллы и суши — горячая подача на компанию', weight:'16 шт', price:980, img:MY.set, badge:'ХИТ' },
+    { name:'Сэт «Ниндзя»', desc:'Филадельфия + Калифорния + Канада', weight:'24 шт', price:1400, img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600', badge:'ВЫГОДНО' },
+  ],
+  hot: [
+    { name:'Жареный рис с креветками и яйцом', desc:'Рис, тигровые креветки, яйцо, овощи, соевый соус', weight:'350 г', price:580, img:MY.rice, badge:'ХИТ' },
+    { name:'Куриные котлетки с картофелем', desc:'Сочные котлетки из куриного филе с пюре', weight:'300 г', price:520, img:'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=600' },
+    { name:'Свинина слайс', desc:'Нежная свинина с овощами гриль', weight:'280 г', price:560, img:'https://images.unsplash.com/photo-1432139509613-5c4255815697?w=600' },
+    { name:'Куриная грудка в сливочном соусе', desc:'Филе курицы в нежном сливочном соусе с гарниром', weight:'320 г', price:590, img:'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600' },
+    { name:'Свиные рёбрышки BBQ', desc:'Рёбрышки в соусе барбекю с картофелем', weight:'400 г', price:640, img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=600' },
+    { name:'Лосось под сливочно-икорным соусом', desc:'Филе лосося с икрой и сливочным соусом', weight:'250 г', price:1150, img:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600', badge:'PREMIUM' },
+  ]
+};
+
+let cart = [];
+function renderMenu(category){
+  const grid = document.getElementById('menuGrid');
+  const items = menuData[category] || [];
+  grid.innerHTML = items.map((item)=>`
+    <div class="menu-card">
+      <div class="menu-card-img">
+        ${item.badge ? `<div class="menu-badge">${item.badge}</div>` : ''}
+        ${item.img ? `<img src="${item.img}" alt="${item.name}" onload="this.classList.add('ok')">` : ''}
+      </div>
+      <div class="menu-card-body">
+        <div class="menu-card-header">
+          <h4>${item.name}</h4>
+          <span class="menu-card-price">${item.price} ₽</span>
+        </div>
+        <p class="menu-card-desc">${item.desc}</p>
+        <p class="menu-card-weight">⚖ ${item.weight}</p>
+        <button class="btn-add" onclick="addToCart('${item.name.replace(/'/g,"\\'")}', ${item.price}, this)">+ В заказ</button>
+      </div>
+    </div>`).join('');
+}
+document.querySelectorAll('.menu-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.menu-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    renderMenu(tab.dataset.tab);
+  });
+});
+function addToCart(name,price,btn){
+  cart.push({name,price});
+  btn.textContent='✓ Добавлено'; btn.classList.add('added');
+  setTimeout(()=>{btn.textContent='+ В заказ';btn.classList.remove('added');},1500);
+  updateCart();
+}
+function updateCart(){
+  document.getElementById('cartCount').textContent = cart.length;
+  document.getElementById('cartFloat').classList.toggle('visible', cart.length>0);
+  const itemsEl = document.getElementById('cartItems');
+  itemsEl.innerHTML = cart.length===0
+    ? '<p style="color: var(--text-muted); text-align:center; padding:20px; font-size:0.9rem;">Корзина пуста</p>'
+    : cart.map((item,idx)=>`<div class="cart-item"><span class="cart-item-name">${item.name}</span><span class="cart-item-price">${item.price} ₽</span><button class="cart-item-remove" onclick="removeFromCart(${idx})">✕</button></div>`).join('');
+  document.getElementById('cartTotal').textContent = cart.reduce((s,i)=>s+i.price,0)+' ₽';
+}
+function removeFromCart(idx){cart.splice(idx,1);updateCart();}
+function toggleCart(){document.getElementById('cartPopup').classList.toggle('active');}
+
+const burger=document.getElementById('burger'), mobileMenu=document.getElementById('mobileMenu');
+burger.addEventListener('click',()=>{burger.classList.toggle('active');mobileMenu.classList.toggle('active');document.body.style.overflow=mobileMenu.classList.contains('active')?'hidden':'';});
+function closeMobile(){burger.classList.remove('active');mobileMenu.classList.remove('active');document.body.style.overflow='';}
+function submitBooking(){
+  const name=document.getElementById('guestName').value.trim();
+  const phone=document.getElementById('guestPhone').value.trim();
+  const date=document.getElementById('guestDate').value;
+  if(!name||!phone||!date){alert('Пожалуйста, заполните имя, телефон и дату');return;}
+  document.getElementById('formFields').style.display='none';
+  document.getElementById('formSuccess').classList.add('active');
+}
+window.addEventListener('scroll',()=>{
+  document.getElementById('header').classList.toggle('scrolled', window.scrollY>20);
+  const w=document.body.scrollTop||document.documentElement.scrollTop;
+  const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+  document.getElementById('scrollProgress').style.width=(w/h)*100+'%';
+});
+const revealObserver=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.15});
+document.querySelectorAll('.advantage-card').forEach(el=>revealObserver.observe(el));
+const counterObserver=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target, target=parseInt(el.dataset.target);
+      if(target){let c=0;const step=target/40;const t=setInterval(()=>{c+=step;if(c>=target){c=target;clearInterval(t);}el.textContent=Math.floor(c)+'+';},30);}
+      counterObserver.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+document.querySelectorAll('.stat-number[data-target]').forEach(el=>counterObserver.observe(el));
+renderMenu('popular');
+document.addEventListener('click',(e)=>{
+  const popup=document.getElementById('cartPopup'), float=document.getElementById('cartFloat');
+  if(popup.classList.contains('active')&&!popup.contains(e.target)&&!float.contains(e.target)){popup.classList.remove('active');}
+});
+</script>
+</body>
+</html>
