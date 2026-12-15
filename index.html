@@ -18,7 +18,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--light);color:var(--text-body);line-height:1.6;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:var(--light);color:var(--text-body);line-height:1.6;overflow-x:hidden;-webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
 .scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--coral),var(--amber),var(--coral));z-index:10000}
 
@@ -60,10 +60,15 @@ img{max-width:100%;display:block}
 .hero-bg{position:absolute;inset:0;background-color:var(--navy);background-size:cover;background-position:center;background-repeat:no-repeat;z-index:0}
 .hero-bg::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(21,32,54,0.65) 0%,rgba(21,32,54,0.5) 50%,rgba(21,32,54,0.65) 100%)}
 .hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(21,32,54,0.4) 100%)}
-.hero-content{max-width:860px;text-align:center;position:relative;z-index:2}
+.hero-content{max-width:900px;text-align:center;position:relative;z-index:2}
 .hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.14);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.25);padding:10px 22px;border-radius:50px;font-size:0.88rem;color:#fff;margin-bottom:28px;font-weight:500;animation:fadeInDown 0.8s ease 0.1s both}
 .hero-badge .star{color:var(--amber);font-size:1.05rem}
-.hero h1{font-size:clamp(1.9rem,5.2vw,3.4rem);font-weight:800;color:#fff;line-height:1.12;margin-bottom:22px;letter-spacing:-0.8px;text-shadow:0 4px 30px rgba(0,0,0,0.6);animation:fadeInUp 0.8s ease 0.2s both}
+
+/* Аватарка в Hero — по центру, слева от заголовка */
+.hero-title-wrap{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.hero-avatar{width:72px;height:72px;border-radius:50%;border:3px solid var(--amber);overflow:hidden;flex-shrink:0;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.35);animation:fadeInUp 0.8s ease 0.2s both}
+.hero-avatar img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(1.9rem,5.2vw,3.4rem);font-weight:800;color:#fff;line-height:1.12;margin:0;letter-spacing:-0.8px;text-shadow:0 4px 30px rgba(0,0,0,0.6);animation:fadeInUp 0.8s ease 0.2s both}
 .hero h1 .accent{color:var(--amber)}
 .hero-subtitle{font-size:clamp(1rem,2.4vw,1.2rem);color:rgba(255,255,255,0.95);margin-bottom:38px;line-height:1.7;max-width:700px;margin-left:auto;margin-right:auto;text-shadow:0 2px 16px rgba(0,0,0,0.6);animation:fadeInUp 0.8s ease 0.4s both}
 .hero-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeInUp 0.8s ease 0.6s both}
@@ -100,7 +105,7 @@ img{max-width:100%;display:block}
 .gallery-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:18px;height:480px}
 .gallery-item{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--navy-2),var(--navy-3));display:flex;align-items:center;justify-content:center}
 .gallery-item::before{content:attr(data-icon);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;opacity:0.35;z-index:1}
-.gallery-item img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;transition:transform 0.6s ease}
+.gallery-item img{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;opacity:0;transition:transform 0.6s ease,opacity 0.5s ease}
 .gallery-item img.ok{opacity:1}
 .gallery-item:first-child{grid-row:1/3}
 .gallery-item:hover img{transform:scale(1.02)}
@@ -126,6 +131,9 @@ img{max-width:100%;display:block}
 .menu-card-img img.ok{opacity:1}
 .menu-card:hover .menu-card-img img{transform:scale(1.03)}
 .menu-card-img::after{content:'';position:absolute;inset:0;z-index:3;background:linear-gradient(to top,rgba(21,32,54,0.4),transparent 45%)}
+.menu-card-img .ph-emoji{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-size:4rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.35));background:linear-gradient(135deg,rgba(224,79,51,0.22) 0%,rgba(245,166,35,0.16) 55%,rgba(38,55,90,0.55) 100%)}
+.menu-card-img .ph-emoji::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(245,166,35,0.25),transparent 60%)}
+.menu-card-img img.ok + .ph-emoji{display:none}
 .menu-badge{position:absolute;top:14px;left:14px;z-index:4;background:linear-gradient(135deg,var(--coral),var(--amber));color:#fff;padding:5px 13px;border-radius:50px;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;box-shadow:0 4px 14px rgba(224,79,51,0.4)}
 .menu-card-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex-grow:1}
 .menu-card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
@@ -217,6 +225,7 @@ img{max-width:100%;display:block}
   .stat-item:nth-child(2)::after{display:none}
   .hero{padding:110px 20px 70px}
   .section{padding:70px 20px}
+  .hero-avatar{width:60px;height:60px}
 }
 @media (max-width:620px){
   .header-inner{padding:10px 16px}
@@ -234,8 +243,16 @@ img{max-width:100%;display:block}
   .cart-popup{right:12px;left:12px;width:auto;bottom:92px}
   .cart-float{right:16px;bottom:16px}
   .section-header h2{font-size:1.6rem}
+  .menu-card-img .ph-emoji{font-size:3.4rem}
+  .hero-title-wrap{gap:12px}
+  .hero-avatar{width:52px;height:52px;border-width:2px}
+  .hero h1{font-size:clamp(1.5rem,6vw,2.2rem)}
 }
-@media (max-width:380px){.logo-text span{display:none}.header-buttons .btn{padding:10px 16px;font-size:0.82rem}}
+@media (max-width:380px){
+  .logo-text span{display:none}
+  .header-buttons .btn{padding:10px 16px;font-size:0.82rem}
+  .hero-avatar{width:44px;height:44px}
+}
 ::-webkit-scrollbar{width:9px}
 ::-webkit-scrollbar-track{background:var(--light)}
 ::-webkit-scrollbar-thumb{background:var(--navy);border-radius:5px}
@@ -250,8 +267,8 @@ img{max-width:100%;display:block}
 <header class="header" id="header">
   <div class="header-inner">
     <a href="#" class="logo-wrap">
-      <div class="logo-avatar" id="logoBox">✈
-        <img id="photo-logo" alt="Кафе У Самолёта" style="display:none" onload="this.style.display='block';document.getElementById('logoBox').style.fontSize='0'">
+      <div class="logo-avatar" id="logoBox">
+        <img id="photo-logo" alt="Кафе У Самолёта" loading="lazy" decoding="async" src="https://i.ibb.co/Zzts47Wt/3.jpg">
       </div>
       <div class="logo-text">
         <strong>Кафе «У Самолёта»</strong>
@@ -287,7 +304,13 @@ img{max-width:100%;display:block}
   <div class="hero-bg" id="hero-bg"></div>
   <div class="hero-content">
     <div class="hero-badge"><span class="star">★</span> Рейтинг 4.4 на Яндекс Картах • Более 780 оценок</div>
-    <h1>Кафе «У Самолёта» — пицца ручной работы, свежие роллы и <span class="accent">уютные вечера</span> в Луховицах</h1>
+    <!-- Аватарка + заголовок по центру -->
+    <div class="hero-title-wrap">
+      <div class="hero-avatar">
+        <img src="https://i.ibb.co/Zzts47Wt/3.jpg" alt="Кафе У Самолёта" loading="lazy" decoding="async">
+      </div>
+      <h1>Кафе «У Самолёта» — пицца ручной работы, свежие роллы и <span class="accent">уютные вечера</span> в Луховицах</h1>
+    </div>
     <p class="hero-subtitle">Тёплый интерьер рядом с легендарным МиГ-23, сочные начинки с авторскими соусами, детские праздники и быстрая доставка по городу.</p>
     <div class="hero-buttons">
       <a href="#menu" class="btn btn-amber">🍽 Смотреть меню</a>
@@ -331,15 +354,15 @@ img{max-width:100%;display:block}
     </div>
     <div class="gallery-grid">
       <div class="gallery-item" data-icon="🛋">
-        <img id="photo-hall1" alt="Уютный основной зал" onload="this.classList.add('ok')">
+        <img id="photo-hall1" alt="Уютный основной зал" loading="lazy" decoding="async" onload="this.classList.add('ok')">
         <div class="gallery-caption">Уютный основной зал</div>
       </div>
       <div class="gallery-item" data-icon="🍕">
-        <img id="photo-food1" alt="Пицца ручной работы" onload="this.classList.add('ok')">
+        <img id="photo-food1" alt="Пицца ручной работы" loading="lazy" decoding="async" onload="this.classList.add('ok')">
         <div class="gallery-caption">Пицца ручной работы</div>
       </div>
       <div class="gallery-item" data-icon="🍣">
-        <img id="photo-food2" alt="Свежие роллы и сеты" onload="this.classList.add('ok')">
+        <img id="photo-food2" alt="Свежие роллы и сеты" loading="lazy" decoding="async" onload="this.classList.add('ok')">
         <div class="gallery-caption">Свежие роллы и сеты</div>
       </div>
     </div>
@@ -453,31 +476,26 @@ img{max-width:100%;display:block}
 
 <script>
 const PHOTOS = {
-  logo:  "https://i.ibb.co/62f8tP1/3.jpg",
-  bg:    "https://avatars.mds.yandex.net/get-altay/3695262/2a0000017759e77c2a9c191512b68c85b678/orig",
-  hall1: "https://avatars.mds.yandex.net/get-altay/3695262/2a0000017759e77c2a9c191512b68c85b678/orig",
-  food1: "https://i.ibb.co/vCwNJPp5/XXXL-10.webp",
+  logo:  "https://i.ibb.co/Zzts47Wt/3.jpg",
+  bg:    "https://i.ibb.co/rGWjRNCT/XXXL-10.webp",
+  hall1: "https://i.ibb.co/tW6HBh4/L.webp",
+  food1: "https://i.ibb.co/9HhGmFZW/images-6.jpg",
   food2: "https://i.ibb.co/VY8dp7cT/XXL-height-1.webp"
 };
+
+const logoImg = document.getElementById('photo-logo');
+if(logoImg && PHOTOS.logo){ logoImg.src = PHOTOS.logo; }
 
 function setImg(id, url){
   if(!url) return;
   const el = document.getElementById(id);
-  if(el){ el.src = url; el.style.display='block'; }
+  if(el){ el.src = url; }
 }
-setImg('photo-logo', PHOTOS.logo);
 setImg('photo-hall1', PHOTOS.hall1);
 setImg('photo-food1', PHOTOS.food1);
 setImg('photo-food2', PHOTOS.food2);
 if(PHOTOS.bg){ document.getElementById('hero-bg').style.backgroundImage = `url('${PHOTOS.bg}')`; }
 
-/* ТВОИ ФОТО в меню:
-   orig.jpg  = Салат цезарь с креветками
-   orig-1.jpg = Ролл с лососем (Филадельфия)
-   orig-2.jpg = Калифорния запечённая
-   orig-3.jpg = Жареный рис с креветками и яйцом
-   orig-4.jpg = Горячий сет
-*/
 const MY = {
   caesar: "https://i.ibb.co/bjRz3GPM/orig.jpg",
   salmon: "https://i.ibb.co/jkc3xF0R/orig-1.jpg",
@@ -486,42 +504,45 @@ const MY = {
   set:    "https://i.ibb.co/hRMwvh5M/orig-4.jpg"
 };
 
+const U = "https://images.unsplash.com/photo-";
+const Q = "?w=600&q=80&auto=format&fit=crop";
+
 const menuData = {
   popular: [
-    { name:'Пицца «Том-ям»', desc:'Креветки, шампиньоны, черри, моцарелла, соус том-ям', weight:'33 см', price:760, img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600', badge:'ХИТ' },
-    { name:'Салат Цезарь с креветками', desc:'Романо, тигровые креветки, пармезан, авокадо, соус цезарь', weight:'280 г', price:650, img:MY.caesar, badge:'NEW' },
-    { name:'Ролл «Филадельфия»', desc:'Лосось, сливочный сыр, огурец, авокадо', weight:'8 шт', price:540, img:MY.salmon, badge:'ХИТ' },
-    { name:'Жареный рис с креветками и яйцом', desc:'Рис, тигровые креветки, яйцо, овощи, соевый соус', weight:'350 г', price:580, img:MY.rice },
+    { name:'Пицца «Том-ям»', desc:'Креветки, шампиньоны, черри, моцарелла, соус том-ям', weight:'33 см', price:760, img:U+"1565299624946-b28f40a0ae38"+Q, emoji:'🍤', badge:'ХИТ' },
+    { name:'Салат Цезарь с креветками', desc:'Романо, тигровые креветки, пармезан, авокадо, соус цезарь', weight:'280 г', price:650, img:MY.caesar, emoji:'🥗', badge:'NEW' },
+    { name:'Ролл «Филадельфия»', desc:'Лосось, сливочный сыр, огурец, авокадо', weight:'8 шт', price:540, img:MY.salmon, emoji:'🍣', badge:'ХИТ' },
+    { name:'Жареный рис с креветками и яйцом', desc:'Рис, тигровые креветки, яйцо, овощи, соевый соус', weight:'350 г', price:580, img:MY.rice, emoji:'🍚' },
   ],
   pizza: [
-    { name:'Пицца «Вегетарианская»', desc:'Томаты, болгарский перец, баклажаны, цуккини, моцарелла', weight:'33 см', price:400, img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600' },
-    { name:'Пицца «Карбонара»', desc:'Белый соус, бекон, красный лук, моцарелла, пармезан', weight:'33 см', price:440, img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600' },
-    { name:'Пицца «Гавайская»', desc:'Ветчина, ананасы, белый лук, моцарелла, соус', weight:'33 см', price:450, img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600' },
-    { name:'Пицца «Ди Полло»', desc:'Куриная грудка, оливки, шампиньоны, томаты, моцарелла', weight:'33 см', price:460, img:'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600' },
-    { name:'Пицца «Цезарь»', desc:'Курица, черри, моцарелла, свежий салат, соус цезарь', weight:'33 см', price:460, img:'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600' },
-    { name:'Пицца «4 сыра»', desc:'Моцарелла, гауда, пармезан, сыр с голубой плесенью', weight:'33 см', price:470, img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600' },
-    { name:'Пицца «Пепперони»', desc:'Острые колбаски пепперони, болгарский перец, моцарелла', weight:'33 см', price:470, img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600' },
-    { name:'Пицца «Том-ям»', desc:'Креветки, шампиньоны, черри, моцарелла, соус том-ям', weight:'33 см', price:760, img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600', badge:'ХИТ' },
-    { name:'Пицца «Филадельфия»', desc:'Сёмга, маслины, сливочный сыр, огурец, моцарелла', weight:'33 см', price:490, img:'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=600' },
-    { name:'Пицца «Салями»', desc:'Колбаса салями, моцарелла, фирменный соус', weight:'33 см', price:690, img:'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600' },
-    { name:'Пицца «Сырный цыплёнок»', desc:'Копчёное куриное филе, томаты, моцарелла, сырный соус', weight:'33 см', price:730, img:'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600' },
+    { name:'Пицца «Вегетарианская»', desc:'Томаты, болгарский перец, баклажаны, цуккини, моцарелла', weight:'33 см', price:400, img:U+"1513104890138-7c749659a591"+Q, emoji:'🥬' },
+    { name:'Пицца «Карбонара»', desc:'Белый соус, бекон, красный лук, моцарелла, пармезан', weight:'33 см', price:440, img:U+"1574071318508-1cdbab80d002"+Q, emoji:'🥓' },
+    { name:'Пицца «Гавайская»', desc:'Ветчина, ананасы, белый лук, моцарелла, соус', weight:'33 см', price:450, img:U+"1565299624946-b28f40a0ae38"+Q, emoji:'🍍' },
+    { name:'Пицца «Ди Полло»', desc:'Куриная грудка, оливки, шампиньоны, томаты, моцарелла', weight:'33 см', price:460, img:U+"1571407970349-bc81e7e96d47"+Q, emoji:'🍗' },
+    { name:'Пицца «Цезарь»', desc:'Курица, черри, моцарелла, свежий салат, соус цезарь', weight:'33 см', price:460, img:U+"1594007654729-407e0e40e629"+Q, emoji:'🥗' },
+    { name:'Пицца «4 сыра»', desc:'Моцарелла, гауда, пармезан, сыр с голубой плесенью', weight:'33 см', price:470, img:U+"1548369894-5c474ae632a4"+Q, emoji:'🧀' },
+    { name:'Пицца «Пепперони»', desc:'Острые колбаски пепперони, болгарский перец, моцарелла', weight:'33 см', price:470, img:U+"1628840042765-356cda07504e"+Q, emoji:'🌶️' },
+    { name:'Пицца «Том-ям»', desc:'Креветки, шампиньоны, черри, моцарелла, соус том-ям', weight:'33 см', price:760, img:U+"1565299624946-b28f40a0ae38"+Q, emoji:'🍤', badge:'ХИТ' },
+    { name:'Пицца «Филадельфия»', desc:'Сёмга, маслины, сливочный сыр, огурец, моцарелла', weight:'33 см', price:490, img:U+"1571407970349-bc81e7e96d47"+Q, emoji:'🐟' },
+    { name:'Пицца «Салями»', desc:'Колбаса салями, моцарелла, фирменный соус', weight:'33 см', price:690, img:U+"1628840042765-356cda07504e"+Q, emoji:'🍕' },
+    { name:'Пицца «Сырный цыплёнок»', desc:'Копчёное куриное филе, томаты, моцарелла, сырный соус', weight:'33 см', price:730, img:U+"1513104890138-7c749659a591"+Q, emoji:'🧀' },
   ],
   rolls: [
-    { name:'Ролл «Филадельфия»', desc:'Лосось, сливочный сыр, огурец, авокадо', weight:'8 шт', price:540, img:MY.salmon, badge:'ХИТ' },
-    { name:'Ролл «Танго»', desc:'Угорь, лосось, сливочный сыр, авокадо, унаги соус', weight:'8 шт', price:508, img:'https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?w=600' },
-    { name:'Ролл «Чикаго»', desc:'Лосось, огурец, авокадо, сливочный сыр, тобико', weight:'8 шт', price:478, img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600' },
-    { name:'Ролл «Пирамида»', desc:'Тунец, лосось, сливочный сыр, авокадо, икра', weight:'8 шт', price:510, img:'https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600' },
-    { name:'Калифорния запечённая', desc:'Краб, авокадо, огурец, сливочный сыр, запечённый соус', weight:'8 шт', price:480, img:MY.calif, badge:'NEW' },
-    { name:'Горячий сет', desc:'Запечённые роллы и суши — горячая подача на компанию', weight:'16 шт', price:980, img:MY.set, badge:'ХИТ' },
-    { name:'Сэт «Ниндзя»', desc:'Филадельфия + Калифорния + Канада', weight:'24 шт', price:1400, img:'https://images.unsplash.com/photo-1553621042-f6e147245754?w=600', badge:'ВЫГОДНО' },
+    { name:'Ролл «Филадельфия»', desc:'Лосось, сливочный сыр, огурец, авокадо', weight:'8 шт', price:540, img:MY.salmon, emoji:'🍣', badge:'ХИТ' },
+    { name:'Ролл «Танго»', desc:'Угорь, лосось, сливочный сыр, авокадо, унаги соус', weight:'8 шт', price:508, img:U+"1611143669185-af224c5e3252"+Q, emoji:'🐟' },
+    { name:'Ролл «Чикаго»', desc:'Лосось, огурец, авокадо, сливочный сыр, тобико', weight:'8 шт', price:478, img:U+"1579871494447-9811cf80d66c"+Q, emoji:'🍱' },
+    { name:'Ролл «Пирамида»', desc:'Тунец, лосось, сливочный сыр, авокадо, икра', weight:'8 шт', price:510, img:U+"1617196034796-73dfa7b1fd56"+Q, emoji:'🔺' },
+    { name:'Калифорния запечённая', desc:'Краб, авокадо, огурец, сливочный сыр, запечённый соус', weight:'8 шт', price:480, img:MY.calif, emoji:'🔥', badge:'NEW' },
+    { name:'Горячий сет', desc:'Запечённые роллы и суши — горячая подача на компанию', weight:'16 шт', price:980, img:MY.set, emoji:'🍲', badge:'ХИТ' },
+    { name:'Сэт «Ниндзя»', desc:'Филадельфия + Калифорния + Канада', weight:'24 шт', price:1400, img:U+"1553621042-f6e147245754"+Q, emoji:'🥢', badge:'ВЫГОДНО' },
   ],
   hot: [
-    { name:'Жареный рис с креветками и яйцом', desc:'Рис, тигровые креветки, яйцо, овощи, соевый соус', weight:'350 г', price:580, img:MY.rice, badge:'ХИТ' },
-    { name:'Куриные котлетки с картофелем', desc:'Сочные котлетки из куриного филе с пюре', weight:'300 г', price:520, img:'https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=600' },
-    { name:'Свинина слайс', desc:'Нежная свинина с овощами гриль', weight:'280 г', price:560, img:'https://images.unsplash.com/photo-1432139509613-5c4255815697?w=600' },
-    { name:'Куриная грудка в сливочном соусе', desc:'Филе курицы в нежном сливочном соусе с гарниром', weight:'320 г', price:590, img:'https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600' },
-    { name:'Свиные рёбрышки BBQ', desc:'Рёбрышки в соусе барбекю с картофелем', weight:'400 г', price:640, img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=600' },
-    { name:'Лосось под сливочно-икорным соусом', desc:'Филе лосося с икрой и сливочным соусом', weight:'250 г', price:1150, img:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=600', badge:'PREMIUM' },
+    { name:'Жареный рис с креветками и яйцом', desc:'Рис, тигровые креветки, яйцо, овощи, соевый соус', weight:'350 г', price:580, img:MY.rice, emoji:'🍚', badge:'ХИТ' },
+    { name:'Куриные котлетки с картофелем', desc:'Сочные котлетки из куриного филе с пюре', weight:'300 г', price:520, img:U+"1598103442097-8b74394b95c6"+Q, emoji:'🍗' },
+    { name:'Свинина слайс', desc:'Нежная свинина с овощами гриль', weight:'280 г', price:560, img:U+"1432139509613-5c4255815697"+Q, emoji:'🥩' },
+    { name:'Куриная грудка в сливочном соусе', desc:'Филе курицы в нежном сливочном соусе с гарниром', weight:'320 г', price:590, img:U+"1532550907401-a500c9a57435"+Q, emoji:'🍛' },
+    { name:'Свиные рёбрышки BBQ', desc:'Рёбрышки в соусе барбекю с картофелем', weight:'400 г', price:640, img:U+"1544025162-d76694265947"+Q, emoji:'🍖' },
+    { name:'Лосось под сливочно-икорным соусом', desc:'Филе лосося с икрой и сливочным соусом', weight:'250 г', price:1150, img:U+"1467003909585-2f8a72700288"+Q, emoji:'🐟', badge:'PREMIUM' },
   ]
 };
 
@@ -533,7 +554,8 @@ function renderMenu(category){
     <div class="menu-card">
       <div class="menu-card-img">
         ${item.badge ? `<div class="menu-badge">${item.badge}</div>` : ''}
-        ${item.img ? `<img src="${item.img}" alt="${item.name}" onload="this.classList.add('ok')">` : ''}
+        <img src="${item.img}" alt="${item.name}" loading="lazy" decoding="async" onload="this.classList.add('ok')">
+        <span class="ph-emoji">${item.emoji}</span>
       </div>
       <div class="menu-card-body">
         <div class="menu-card-header">
@@ -587,7 +609,7 @@ window.addEventListener('scroll',()=>{
   const w=document.body.scrollTop||document.documentElement.scrollTop;
   const h=document.documentElement.scrollHeight-document.documentElement.clientHeight;
   document.getElementById('scrollProgress').style.width=(w/h)*100+'%';
-});
+},{passive:true});
 const revealObserver=new IntersectionObserver((e)=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.15});
 document.querySelectorAll('.advantage-card').forEach(el=>revealObserver.observe(el));
 const counterObserver=new IntersectionObserver((entries)=>{
